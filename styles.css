@@ -982,3 +982,20 @@ body {
   /* Modals anchor to the top and scroll if taller than the screen */
   .modal-scrim, .detail-scrim { align-items: flex-start; padding: 16px; }
 }
+
+/* Demo-mode badge: shown only when /api/wall reports the DB unavailable,
+   so fallback data is never silently mistaken for the real wall.
+   Static by design (no animation — flicker-sensitive users). */
+.demo-badge {
+  position: fixed;
+  bottom: 28px;
+  left: 20px;
+  background: #7a5a16;
+  color: var(--cream);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  z-index: 100;
+  box-shadow: 0 12px 30px -10px rgba(0,0,0,0.4);
+}

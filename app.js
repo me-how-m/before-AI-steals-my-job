@@ -626,7 +626,12 @@ async function loadWall(light = false) {
   const data = res.data;
   if (data && data.config) wallConfig = data.config;
 
-  if (data && data.configured && Array.isArray(data.wall) && data.wall.length) {
+  const live = !!(data && data.configured && Array.isArray(data.wall) && data.wall.length);
+  // Make fallback visible: the Sep–Dec 2026 outage went unnoticed for months
+  // because demo data looked exactly like the real wall.
+  $('demo-badge').hidden = live;
+
+  if (live) {
     wallNotes = data.wall;
     if (!light) {
       ROWS = buildRows(wallNotes, L.rows, L.stride);
