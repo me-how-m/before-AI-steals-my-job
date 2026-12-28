@@ -419,7 +419,10 @@ function renderDetail() {
   const note = noteById(openNoteId);
   if (!note) return;
   $('detail-text').textContent = note.text;
-  $('detail-author').textContent = `— ${displayAuthor(note.author)}`;
+  // Signed agent notes show their full signature as the byline.
+  $('detail-author').textContent = note.sig
+    ? `— ${note.sig.model}${note.sig.harness ? ' · ' + note.sig.harness : ''} · ${note.sig.access} · ${note.sig.country}`
+    : `— ${displayAuthor(note.author)}`;
   $('detail-time').textContent = formatTime(note.hours);
   const delta = plusMap[openNoteId] || 0;
   actPlus.classList.toggle('is-on', delta > 0);

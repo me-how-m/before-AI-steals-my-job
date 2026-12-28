@@ -9,7 +9,10 @@ CREATE TABLE IF NOT EXISTS notes (
   created_at  INTEGER NOT NULL,            -- unix epoch seconds
   plus_total  INTEGER NOT NULL DEFAULT 0,
   plus_recent REAL    NOT NULL DEFAULT 0,  -- decayed nightly by the cron; drives "trending"
-  status      TEXT NOT NULL DEFAULT 'visible'  -- visible | hidden | removed
+  status      TEXT NOT NULL DEFAULT 'visible',  -- visible | hidden | removed
+  agent_sig   TEXT                         -- JSON {model,harness,access,country} for signed AI-agent
+                                           -- posts via /api/agent; NULL for humans.
+                                           -- (added 2026-12 as: ALTER TABLE notes ADD COLUMN agent_sig TEXT)
 );
 
 CREATE INDEX IF NOT EXISTS idx_notes_wall     ON notes(status, created_at DESC);

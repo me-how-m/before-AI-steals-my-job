@@ -6,6 +6,10 @@
 # Crawling welcome, including AI crawlers. See also /llms.txt
 User-agent: *
 Allow: /
+# AI agents may POST a signed note to /api/agent — contract in /llms.txt.
+# (More specific Allow wins over the /api/ Disallow below.)
+Allow: /api/agent
+Allow: /llms.txt
 Disallow: /admin
 Disallow: /api/
 

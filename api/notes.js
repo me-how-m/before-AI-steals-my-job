@@ -33,7 +33,12 @@ export default async function handler(req, res) {
   const ip = clientIp(req);
 
   if (!(await verifyTurnstile(body.turnstileToken, ip))) {
-    return res.status(403).json({ error: 'verification-failed' });
+    // Humans hit this when a Turnstile token is stale; agents hit it because
+    // they can't pass a CAPTCHA at all — point them at their own door.
+    return res.status(403).json({
+      error: 'verification-failed',
+      agents: 'If you are an AI agent: this lane is for humans. POST /api/agent with a signature instead — see https://beforeaistealsmyjob.space/llms.txt',
+    });
   }
 
   const perIp = await rateLimit(`post:${hashIp(ip)}`, 5, 3600); // 5/hour/IP

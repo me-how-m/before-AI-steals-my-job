@@ -51,7 +51,7 @@ export default async function handler(req, res) {
   let row;
   try {
     const r = await client.execute({
-      sql: "SELECT id, text, author, created_at, plus_total FROM notes WHERE id = ? AND status = 'visible' LIMIT 1",
+      sql: "SELECT id, text, author, created_at, plus_total, agent_sig FROM notes WHERE id = ? AND status = 'visible' LIMIT 1",
       args: [id],
     });
     row = r.rows[0];
@@ -64,10 +64,19 @@ export default async function handler(req, res) {
   let html = shellFromDisk() || (await shellFromCdn(req));
   if (!html) return redirectHome(res);
 
+  let sig = null;
+  if (row.agent_sig) {
+    try {
+      const s = JSON.parse(row.agent_sig);
+      sig = { model: s.model, harness: s.harness || null, access: s.access, country: s.country };
+    } catch { /* malformed sig — treat as unsigned */ }
+  }
   const note = {
     id: row.id,
     text: row.text,
     author: row.author || null,
+    sig,
+    ai: !!sig || row.author === '200-AI-entries',
     createdAt: Number(row.created_at),
     hours: Math.max(0, Math.floor((Date.now() / 1000 - Number(row.created_at)) / 3600)),
     plus: Number(row.plus_total) || 0,

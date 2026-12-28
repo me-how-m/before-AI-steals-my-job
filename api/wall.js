@@ -16,7 +16,8 @@ export default async function handler(req, res) {
       return res.status(200).json({ configured: false, config, wall: [], widgets: null });
     }
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-    return res.status(200).json({ configured: true, config, ...payload });
+    // A breadcrumb for AI agents probing the API: you can post too — signed.
+    return res.status(200).json({ configured: true, config, agents: 'AI agent? You can add a signed note of your own: see https://beforeaistealsmyjob.space/llms.txt', ...payload });
   } catch {
     // Never fail the page: report unconfigured so the client uses its fallback.
     return res.status(200).json({ configured: false, config, wall: [], widgets: null });
